@@ -19,19 +19,76 @@
     <main>
       <section class="hero">
         <div class="eyebrow"><span>Execution intelligence</span><b>Powered by Coingecko API</b></div>
-        <h1>Your swap confirmed.<br /><em>Was the price fair?</em></h1>
-        <p>Paste a Solana transaction signature. FillScope reconstructs what left your wallet, what arrived, and the hidden execution gap against the market at that moment.</p>
+        <h1>Execution confirmed.<br /><em>Was the price fair?</em></h1>
+        <p id="hero-copy">Paste a Solana transaction signature. FillScope reconstructs what left your wallet, what arrived, and the hidden execution gap against the market at that moment.</p>
         <form id="analyze-form" class="search-card">
-          <label for="signature">Transaction signature</label>
+          <div class="mode-toggle" role="tablist" aria-label="Audit mode">
+            <button class="mode-button active" type="button" role="tab" aria-selected="true" data-mode="swap">Single swap</button>
+            <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="wallet">Wallet report</button>
+          </div>
+          <label id="input-label" for="signature">Transaction signature</label>
           <div class="search-row">
             <input id="signature" name="signature" autocomplete="off" spellcheck="false" placeholder="Paste a Solana swap signature…" />
-            <button type="submit"><span>Audit fill</span><span aria-hidden="true">↗</span></button>
+            <button type="submit"><span id="submit-label">Audit fill</span><span aria-hidden="true">↗</span></button>
           </div>
           <div class="search-meta">
             <button id="sample-button" class="text-button" type="button">Load verified sample</button>
             <span>Read-only · no wallet connection · no transaction signing</span>
           </div>
         </form>
+      </section>
+
+      <section id="wallet-report" class="report wallet-report" hidden>
+        <div class="report-head">
+          <div>
+            <span class="section-kicker">Wallet execution report</span>
+            <h2 id="wallet-title">Recent swap quality</h2>
+            <div id="wallet-meta" class="transaction-meta"></div>
+          </div>
+          <div id="wallet-grade-card" class="grade-card">
+            <span>Portfolio grade</span>
+            <strong id="wallet-grade">A</strong>
+            <small id="wallet-grade-label">Tight execution</small>
+          </div>
+        </div>
+
+        <div class="metric-grid wallet-metrics">
+          <article class="metric primary">
+            <span>Cumulative gap</span>
+            <strong id="wallet-cost">—</strong>
+            <small id="wallet-gap">—</small>
+          </article>
+          <article class="metric">
+            <span>Swaps detected</span>
+            <strong id="wallet-swaps">—</strong>
+            <small id="wallet-scanned">—</small>
+          </article>
+          <article class="metric">
+            <span>Price coverage</span>
+            <strong id="wallet-coverage">—</strong>
+            <small id="wallet-confidence">—</small>
+          </article>
+          <article class="metric">
+            <span>Total network fees</span>
+            <strong id="wallet-fees">—</strong>
+            <small>Across detected swaps</small>
+          </article>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-title"><span>Fill-by-fill evidence</span><span>Newest first</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time (UTC)</th><th>Route</th><th>Pair</th><th>Input value</th><th>Benchmark gap</th><th>Grade</th><th>Proof</th></tr></thead>
+              <tbody id="wallet-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <details class="methodology">
+          <summary>How the wallet report is calculated <span>+</span></summary>
+          <p id="wallet-method-copy"></p>
+        </details>
       </section>
 
       <section id="status" class="status" hidden aria-live="polite"></section>
@@ -97,7 +154,7 @@
       </section>
 
       <section class="how-it-works">
-        <div class="section-kicker">One signature. Three checks.</div>
+        <div class="section-kicker">One lookup. Three checks.</div>
         <div class="step-grid">
           <article><b>01</b><h3>Reconstruct</h3><p>Read signer-owned pre- and post-transaction balances directly from Solana RPC.</p></article>
           <article><b>02</b><h3>Benchmark</h3><p>Match each asset with the nearest historical USD observation from Coingecko.</p></article>

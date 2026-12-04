@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MINTS, pickTrade, reconstructDeltas, scoreExecution } from "../lib/core.mjs";
+import { summarize } from "../api/wallet.mjs";
 
 const OWNER = "a1Xnxu7n1Rmeph9KP4Q1Cx7o8EPUN16fwPZHQ8ncVLa";
 const row = (accountIndex, mint, owner, amount) => ({ accountIndex, mint, owner, uiTokenAmount: { uiAmountString: String(amount) } });
@@ -55,4 +56,29 @@ test("grades a tight fill", () => {
   const result = scoreExecution({ amount: -500, price: 1 }, { amount: 499.5, price: 1 });
   assert.equal(result.grade, "A");
   assert.equal(result.costUsd, 0.5);
+});
+
+test("aggregates wallet execution without counting unpriced swaps", () => {
+  const priced = {
+    signature: "a",
+    blockTime: 100,
+    feeSol: 0.00001,
+    input: { amount: -100, price: 1 },
+    output: { amount: 99, price: 1 },
+    score: { costUsd: 1 },
+  };
+  const unpriced = {
+    signature: "b",
+    blockTime: 200,
+    feeSol: 0.00002,
+    input: { amount: -5, price: null },
+    output: { amount: 6, price: null },
+    score: { costUsd: null },
+  };
+  const result = summarize(OWNER, [{}, {}, {}], [priced, unpriced]);
+  assert.equal(result.scannedCount, 3);
+  assert.equal(result.swapCount, 2);
+  assert.equal(result.pricedCount, 1);
+  assert.equal(result.score.grade, "B");
+  assert.equal(result.score.costUsd, 1);
 });

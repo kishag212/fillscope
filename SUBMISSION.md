@@ -14,13 +14,13 @@ Paste a Solana swap signature and see what the fill really cost against Coingeck
 
 ## Description
 
-FillScope is an execution-quality report for Solana traders and treasuries. Wallets show that a swap succeeded, but they rarely explain whether the realized price was fair. FillScope starts with a finalized transaction signature, reconstructs the signer's token balance changes, matches both assets to Coingecko market data at the time of the swap, and translates the difference into an estimated dollar cost and an easy-to-read grade.
+FillScope is an execution-quality report for Solana traders and treasuries. Wallets show that a swap succeeded, but they rarely explain whether the realized price was fair. FillScope can audit one finalized transaction or screen a wallet's recent activity. It reconstructs signer-owned token changes, isolates two-sided swaps, matches each asset to Coingecko market data at the time of execution, and translates the differences into fill-level and cumulative dollar costs and grades.
 
 Every report is evidence-first. It links to the transaction and signer on Solscan, identifies the route when possible, shows the exact observation timestamp, and withholds the grade when Coingecko lacks price coverage. It does not invent prices or claim that every benchmark difference is slippage; the interface explains that the gap can include pool fees, routing, price impact, and historical-data granularity.
 
 ## What problem it solves
 
-Execution leakage is difficult to see after a swap. A trader or treasury reviewer must manually reconstruct balance changes, find contemporaneous market prices, and calculate the value difference. FillScope turns that investigation into a single read-only lookup that can be shared with a reviewer.
+Execution leakage is difficult to see after a swap—and almost impossible to monitor across a wallet. A trader or treasury reviewer must manually reconstruct balance changes, find contemporaneous market prices, calculate each value difference, and then total the result. FillScope turns that investigation into a read-only lookup with fill-by-fill evidence and a coverage-aware wallet summary.
 
 ## How Coingecko API is used
 
@@ -40,7 +40,8 @@ FillScope reads finalized Solana mainnet transactions through `getTransaction` w
 - Jupiter, Orca, and Raydium route detection.
 - Evidence links, source attribution, and methodology disclosure.
 - A verified sample transaction for one-click judging.
-- Automated tests for balance reconstruction, trade isolation, timestamp preservation, and grading.
+- Wallet-level screening, cumulative execution leakage, price coverage, observation confidence, and evidence table.
+- Automated tests for balance reconstruction, trade isolation, timestamp preservation, grading, and wallet aggregation.
 
 ## Links
 
@@ -51,6 +52,7 @@ FillScope reads finalized Solana mainnet transactions through `getTransaction` w
 ## Judge path
 
 1. Open the live app.
-2. Click **Load verified sample**.
-3. Review the reconstructed USDC → USDT swap, benchmark values, grade, route, and evidence trail.
-4. Paste another finalized Solana swap signature to test the live pipeline.
+2. Click **Load verified sample** and review the reconstructed USDC → USDT fill.
+3. Switch to **Wallet report** and click **Load sample wallet**.
+4. Review the cumulative gap, coverage, fees, aggregate grade, and per-fill Solscan proof.
+5. Paste another finalized Solana signature or wallet address to test the live pipeline.

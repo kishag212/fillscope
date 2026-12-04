@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "node server.mjs",
     "test": "node --test",
-    "check": "node --check api/analyze.mjs && node --check lib/core.mjs && node --check public/app.js"
+    "check": "node --check api/analyze.mjs && node --check api/wallet.mjs && node --check lib/core.mjs && node --check lib/services.mjs && node --check public/app.js"
   }
 }
