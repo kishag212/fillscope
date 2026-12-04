@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Audit the execution quality of a Solana swap against Coingecko market data." />
+    <title>FillScope — Know what your Solana swap really cost</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FillScope home"><span class="brand-mark">F</span> FillScope</a>
+      <div class="network"><i></i> Solana mainnet</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>Execution intelligence</span><b>Powered by Coingecko API</b></div>
+        <h1>Your swap confirmed.<br /><em>Was the price fair?</em></h1>
+        <p>Paste a Solana transaction signature. FillScope reconstructs what left your wallet, what arrived, and the hidden execution gap against the market at that moment.</p>
+        <form id="analyze-form" class="search-card">
+          <label for="signature">Transaction signature</label>
+          <div class="search-row">
+            <input id="signature" name="signature" autocomplete="off" spellcheck="false" placeholder="Paste a Solana swap signature…" />
+            <button type="submit"><span>Audit fill</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="search-meta">
+            <button id="sample-button" class="text-button" type="button">Load verified sample</button>
+            <span>Read-only · no wallet connection · no transaction signing</span>
+          </div>
+        </form>
+      </section>
+
+      <section id="status" class="status" hidden aria-live="polite"></section>
+
+      <section id="report" class="report" hidden>
+        <div class="report-head">
+          <div>
+            <span class="section-kicker">Execution report</span>
+            <h2 id="pair-title">USDC → USDT</h2>
+            <div id="transaction-meta" class="transaction-meta"></div>
+          </div>
+          <div id="grade-card" class="grade-card">
+            <span>Fill grade</span>
+            <strong id="grade">A</strong>
+            <small id="grade-label">Tight execution</small>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric primary">
+            <span>Benchmark gap</span>
+            <strong id="slippage">0.00%</strong>
+            <small id="cost">$0.00 estimated cost</small>
+          </article>
+          <article class="metric">
+            <span>You sent</span>
+            <strong id="sent">—</strong>
+            <small id="sent-value">—</small>
+          </article>
+          <article class="metric">
+            <span>You received</span>
+            <strong id="received">—</strong>
+            <small id="received-value">—</small>
+          </article>
+          <article class="metric">
+            <span>Network fee</span>
+            <strong id="network-fee">—</strong>
+            <small>Paid to Solana validators</small>
+          </article>
+        </div>
+
+        <div class="detail-grid">
+          <article class="panel verdict-panel">
+            <div class="panel-title"><span>What happened</span><span class="pulse-dot"></span></div>
+            <p id="verdict">FillScope is reconstructing the trade.</p>
+            <div class="route-bar"><span id="route-in">USDC</span><i></i><b id="venue">Jupiter</b><i></i><span id="route-out">USDT</span></div>
+          </article>
+          <article class="panel evidence-panel">
+            <div class="panel-title"><span>Evidence trail</span><span>UTC</span></div>
+            <dl>
+              <div><dt>Signer</dt><dd id="signer">—</dd></div>
+              <div><dt>Slot</dt><dd id="slot">—</dd></div>
+              <div><dt>Market observation</dt><dd id="observation">—</dd></div>
+              <div><dt>Data source</dt><dd><a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Coingecko API ↗</a></dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <details class="methodology">
+          <summary>How this audit is calculated <span>+</span></summary>
+          <p id="method-copy"></p>
+        </details>
+      </section>
+
+      <section class="how-it-works">
+        <div class="section-kicker">One signature. Three checks.</div>
+        <div class="step-grid">
+          <article><b>01</b><h3>Reconstruct</h3><p>Read signer-owned pre- and post-transaction balances directly from Solana RPC.</p></article>
+          <article><b>02</b><h3>Benchmark</h3><p>Match each asset with the nearest historical USD observation from Coingecko.</p></article>
+          <article><b>03</b><h3>Explain</h3><p>Translate the value gap into a grade, estimated cost, and auditable evidence trail.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>FillScope is an analytical tool, not financial advice.</span><span>Built for Long Tail · Solana × Coingecko API</span></footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

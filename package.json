@@ -1,0 +1,11 @@
+{
+  "name": "fillscope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test",
+    "check": "node --check api/analyze.mjs && node --check lib/core.mjs && node --check public/app.js"
+  }
+}

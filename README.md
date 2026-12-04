@@ -1,0 +1,57 @@
+# FillScope
+
+FillScope audits the execution quality of a completed Solana swap. Paste a transaction signature and it reconstructs the signer's balance changes from Solana RPC, values both sides against the nearest historical Coingecko observation, and explains the execution gap in plain English.
+
+Built from December 3, 2026 for the **Long Tail: Trading & Financial Markets with Coingecko Data** track.
+
+## Why it exists
+
+Wallets show that a swap succeeded. They rarely show whether the result was fair. A trader may lose value to route selection, pool fees, price impact, stale quotes, or thin liquidity without seeing those costs summarized anywhere.
+
+FillScope makes one fill auditable:
+
+1. Reads the finalized transaction with Solana `getTransaction` using `jsonParsed` encoding.
+2. Compares signer-owned pre- and post-token balances to identify the input and output.
+3. Fetches the nearest historical USD price for each asset from Coingecko API.
+4. Reports the benchmark gap, estimated dollar cost, grade, route, and evidence links.
+
+## How Coingecko API is used
+
+Coingecko data is the benchmark layer, not decoration. FillScope calls the historical market-chart range endpoint by Solana token address (or coin ID for native SOL), finds the observation nearest the transaction time, and uses those prices to calculate the expected USD value on each side of the fill.
+
+The result is explicitly attributed in the interface. If Coingecko lacks coverage for either asset, FillScope withholds the grade instead of inventing a price.
+
+## How Solana is used
+
+The product starts with a real Solana mainnet signature. It reads the finalized transaction, signer, slot, fee, logs, native balances, and SPL pre/post balances. The balance evidence determines what the user actually sent and received. Every report links back to the transaction and signer on Solscan.
+
+## Run locally
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:4173>. The public Coingecko API works without a key at lower rate limits. For higher limits, copy `.env.example` to `.env`, export the variables in your shell, or set them in the deployment environment.
+
+## Test
+
+```bash
+npm test
+npm run check
+```
+
+## Current scope
+
+- Finalized Solana mainnet swaps.
+- Signer-owned SPL balance changes and meaningful native SOL changes.
+- Historical Coingecko pricing with an explicit observation timestamp.
+- Conservative grading: missing price coverage produces no grade.
+
+The benchmark gap can include pool fees, routing, price impact, and data-granularity error. FillScope is an analytical tool, not financial advice or a tax-lot calculator.
+
+## Next
+
+- Compare a wallet's swaps as a batch and total execution leakage over time.
+- Add pool-level liquidity and recent-trade context from Coingecko Onchain API.
+- Separate protocol fees, priority fees, price impact, and benchmark timing.
+- Export a signed, shareable execution report for treasury review.

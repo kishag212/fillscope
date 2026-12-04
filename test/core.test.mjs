@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MINTS, pickTrade, reconstructDeltas, scoreExecution } from "../lib/core.mjs";
+
+const OWNER = "a1Xnxu7n1Rmeph9KP4Q1Cx7o8EPUN16fwPZHQ8ncVLa";
+const row = (accountIndex, mint, owner, amount) => ({ accountIndex, mint, owner, uiTokenAmount: { uiAmountString: String(amount) } });
+
+test("reconstructs signer-owned SPL balance deltas", () => {
+  const transaction = {
+    transaction: { message: { accountKeys: [{ pubkey: OWNER, signer: true }] } },
+    meta: {
+      fee: 5000,
+      preBalances: [1_000_000_000],
+      postBalances: [999_995_000],
+      preTokenBalances: [row(1, MINTS.USDC, OWNER, 500), row(2, MINTS.USDT, OWNER, 0)],
+      postTokenBalances: [row(1, MINTS.USDC, OWNER, 100), row(2, MINTS.USDT, OWNER, 399.5)],
+    },
+  };
+  const result = reconstructDeltas(transaction);
+  assert.equal(result.signer, OWNER);
+  assert.deepEqual(result.deltas.map(({ symbol, amount }) => ({ symbol, amount })), [
+    { symbol: "USDC", amount: -400 },
+    { symbol: "USDT", amount: 399.5 },
+  ]);
+});
+
+test("picks the highest-value input and output", () => {
+  const result = pickTrade([
+    { mint: MINTS.USDC, symbol: "USDC", amount: -500 },
+    { mint: MINTS.USDT, symbol: "USDT", amount: 498 },
+    { mint: "dust", symbol: "dust", amount: 2 },
+  ], {
+    [MINTS.USDC]: { price: 1 },
+    [MINTS.USDT]: { price: 1 },
+    dust: { price: 0.0001 },
+  });
+  assert.equal(result.input.symbol, "USDC");
+  assert.equal(result.output.symbol, "USDT");
+});
+
+test("preserves benchmark observation timestamps", () => {
+  const observedAt = 1_774_468_800_000;
+  const result = pickTrade([
+    { mint: MINTS.USDC, symbol: "USDC", amount: -10 },
+    { mint: MINTS.USDT, symbol: "USDT", amount: 9.99 },
+  ], {
+    [MINTS.USDC]: { price: 1, observedAt, distanceMs: 500 },
+    [MINTS.USDT]: { price: 1, observedAt, distanceMs: 500 },
+  });
+  assert.equal(result.input.observedAt, observedAt);
+  assert.equal(result.output.distanceMs, 500);
+});
+
+test("grades a tight fill", () => {
+  const result = scoreExecution({ amount: -500, price: 1 }, { amount: 499.5, price: 1 });
+  assert.equal(result.grade, "A");
+  assert.equal(result.costUsd, 0.5);
+});
