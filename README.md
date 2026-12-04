@@ -4,6 +4,9 @@ FillScope audits the execution quality of a completed Solana swap. Paste a trans
 
 Built from December 3, 2026 for the **Long Tail: Trading & Financial Markets with Coingecko Data** track.
 
+- Live app: <https://fillscope-six.vercel.app>
+- Public source: <https://github.com/kishag212/fillscope>
+
 ## Why it exists
 
 Wallets show that a swap succeeded. They rarely show whether the result was fair. A trader may lose value to route selection, pool fees, price impact, stale quotes, or thin liquidity without seeing those costs summarized anywhere.
