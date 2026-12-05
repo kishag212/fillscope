@@ -7,6 +7,16 @@ Built from December 3, 2026 for the **Long Tail: Trading & Financial Markets wit
 - Live app: <https://fillscope-six.vercel.app>
 - Public source: <https://github.com/kishag212/fillscope>
 
+## Product proof
+
+### Single-swap audit
+
+![FillScope single-swap execution report](screenshots/single-swap.jpg)
+
+### Wallet execution report
+
+![FillScope wallet execution report](screenshots/wallet-report.jpg)
+
 ## Why it exists
 
 Wallets show that a swap succeeded. They rarely show whether the result was fair. A trader may lose value to route selection, pool fees, price impact, stale quotes, or thin liquidity without seeing those costs summarized anywhere.
