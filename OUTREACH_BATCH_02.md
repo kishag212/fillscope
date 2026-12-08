@@ -1,6 +1,6 @@
 # FillScope outreach batch 02 — qualified trader-audience routes
 
-Prepared December 7, 2026. Research and drafts only; nothing in this batch has been sent or posted. The priority remains repairing batch 01 before expanding outreach.
+Prepared December 7, 2026. The Wallet Master and Solana Tracker emails were explicitly approved, sent from Kisha@agilebrite.com, and verified as non-draft messages in Outlook Sent Items. No immediate nondelivery reports were present after verification. The Jupiter forum post remains prepared but unpublished.
 
 ## Why these routes
 
@@ -66,6 +66,6 @@ These organizations already serve active Solana traders who use or pay for walle
 >
 > I’d especially value feedback on whether the evidence and limitations are clear enough for experienced Jupiter users. This is analytical information, not financial, tax, or investment advice.
 
-## Approval checkpoint
+## Remaining approval checkpoint
 
-Do not send the two emails or publish the Jupiter forum post without exact action-time approval and a verified publisher identity.
+The two emails were approved and sent. Do not publish the Jupiter forum post without exact action-time approval and a verified publisher identity.
