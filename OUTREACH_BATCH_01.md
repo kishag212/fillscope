@@ -1,6 +1,6 @@
 # FillScope outreach batch 01
 
-Prepared December 7, 2026. The approved Gmail attempts failed because the sending account had reached its mail limit; Gmail returned a delivery failure for all five recipients. No recipient was contacted. Recovery drafts are saved in Outlook under Kisha@agilebrite.com with the live Stripe checkout and require action-time approval before sending.
+Prepared December 7, 2026. The approved Gmail attempts failed because the sending account had reached its mail limit. The five recovery messages were then approved, sent from Kisha@agilebrite.com, and verified as non-draft messages in Outlook Sent Items. No immediate nondelivery reports were present after verification.
 
 ## Revenue focus
 
@@ -42,6 +42,6 @@ Close one $149 founding wallet review through a qualified introduction or a smal
 - Delivery: within 24 hours after payment and receipt of a valid public Solana wallet address
 - Safety: read-only; never request a seed phrase, private key, wallet connection, or transaction signature
 
-## Recovery approval checkpoint
+## Recovery outcome
 
-Before sending the Outlook recovery drafts, reconfirm the five recipients and the two $30 referral offers. Sending should occur only after explicit approval for this exact batch.
+All five recovery messages were explicitly approved and sent. Rochelle Herring and Bryce Paul received the approved $30 referral offer; the other three messages contained no discount or financial commitment. The next reply check is December 10, 2026.
