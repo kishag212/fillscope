@@ -1,6 +1,6 @@
 # FillScope outreach batch 03 — new people only
 
-Prepared December 8, 2026. Every recipient in this batch is new to the FillScope outreach pipeline. No message in this batch has been sent.
+Prepared and sent December 8, 2026. Every recipient in this batch was new to the FillScope outreach pipeline. All five messages were explicitly approved, sent from Kisha@agilebrite.com, and verified as non-draft messages in Outlook Sent Items. No immediate nondelivery reports were present after verification.
 
 ## 1. Ethan Prosper — SOLMAFIA
 
@@ -107,6 +107,6 @@ Prepared December 8, 2026. Every recipient in this batch is new to the FillScope
 > Kisha Wright-Banks
 > Founder, Agile Brite
 
-## Approval checkpoint
+## Send verification
 
-These five messages are prepared but unsent. Exact action-time approval is required before sending them from Kisha@agilebrite.com.
+All five messages were approved and sent. The next check for replies or purchases is December 10, 2026.
