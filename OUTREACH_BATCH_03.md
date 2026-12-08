@@ -44,16 +44,16 @@ Prepared December 8, 2026. Every recipient in this batch is new to the FillScope
 > Kisha Wright-Banks
 > Founder, Agile Brite
 
-## 3. JSpizzle — JSpizzle Crypto
+## 3. Camilo El Bull — crypto trader and educator
 
-- Contact route: partners@themoonmedia.com
-- Source: https://www.youtube.com/channel/UCGoJbZmi0qZqh7puWAJJ8Pw
-- Evidence: JSpizzle identifies as a Solana-native memecoin trader and publishes business-inquiry routes alongside current trading tutorials.
-- Subject: `For JSpizzle: independent evidence on completed Solana fills`
+- Contact: camiloelbull.contacto@gmail.com
+- Source: https://www.youtube.com/watch?v=yUUNL2mg1bs
+- Evidence: Camilo publishes current crypto-trading education covering SOL and other major assets and lists this address as his direct contact route.
+- Subject: `A post-trade Solana execution review for Camilo El Bull`
 
-> Hi JSpizzle,
+> Hi Camilo,
 >
-> I found your Solana memecoin trading tutorials and built something that may be useful for the post-trade side of your work. FillScope reconstructs a completed swap from public data and estimates the execution gap against the nearest historical market observation.
+> I found your trading education and market-analysis content, including your coverage of SOL. I built something that may be useful for the post-trade side of your work: FillScope reconstructs a completed Solana swap from public data and estimates the execution gap against the nearest historical market observation.
 >
 > The $149 founding review includes recent-wallet analysis, fill-level evidence, written findings, and a private walkthrough. It is read-only and never asks for a wallet connection, signature, seed phrase, or private key.
 >
