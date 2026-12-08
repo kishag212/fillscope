@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An example FillScope Solana wallet execution review." />
+    <title>Sample Wallet Review — FillScope</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="sample-page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FillScope home"><span class="brand-mark">F</span> FillScope</a>
+      <div class="topbar-actions">
+        <span class="network"><i></i> Example deliverable</span>
+        <a class="topbar-cta" href="/#review">Reserve a review</a>
+      </div>
+    </header>
+
+    <main class="sample-main">
+      <section class="sample-hero">
+        <div>
+          <span class="section-kicker">Anonymized sample · verified demo wallet</span>
+          <h1>Wallet execution review</h1>
+          <p>This example shows the structure and decision support included in the $149 founding-client review. It uses FillScope's public demo wallet and contains no private wallet access or customer data.</p>
+        </div>
+        <div class="sample-grade"><span>Overall grade</span><strong>A</strong><small>Tight execution</small></div>
+      </section>
+
+      <section class="sample-summary" aria-label="Review summary">
+        <article><span>Swaps reviewed</span><strong>2</strong><small>3 recent transactions screened</small></article>
+        <article><span>Benchmark coverage</span><strong>100%</strong><small>Both fills priced</small></article>
+        <article><span>Net execution gap</span><strong>−$0.007</strong><small>Effectively neutral</small></article>
+        <article><span>Network fees</span><strong>0.000015 SOL</strong><small>Negligible for this sample</small></article>
+      </section>
+
+      <section class="sample-grid">
+        <article class="sample-card sample-finding">
+          <span class="section-kicker">Executive finding</span>
+          <h2>No material execution leakage detected.</h2>
+          <p>The two stablecoin fills formed a rapid round trip through Jupiter v6. One fill beat the nearest market observation by approximately $0.16; the return fill trailed it by approximately $0.16. The effects nearly canceled, leaving a net difference below one cent.</p>
+          <div class="finding-callout"><b>What this means</b><p>There is no evidence in this sample that routing or price impact created a meaningful loss. The more useful next check would be whether repeated round trips serve a defined trading objective.</p></div>
+        </article>
+
+        <article class="sample-card">
+          <span class="section-kicker">Priority actions</span>
+          <ol class="action-list">
+            <li><b>Keep Jupiter routing.</b><span>The observed fills stayed close to the market benchmark.</span></li>
+            <li><b>Avoid unnecessary round trips.</b><span>Even efficient execution compounds fees when trades have no planned edge.</span></li>
+            <li><b>Review a larger window.</b><span>Use at least 20 priced swaps before drawing conclusions about persistent execution quality.</span></li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="sample-card evidence-table">
+        <div class="sample-section-head"><div><span class="section-kicker">Fill-level evidence</span><h2>What the review examined</h2></div><span class="sample-badge">Read-only analysis</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Route</th><th>Input value</th><th>Benchmark result</th><th>Grade</th><th>Interpretation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>USDC → USDT</strong><small>Jupiter v6</small></td><td>$495.99</td><td class="gap-good">$0.16 favorable</td><td><span class="grade-pill">A</span></td><td>Fill beat the nearest historical observation.</td></tr>
+              <tr><td><strong>USDT → USDC</strong><small>Jupiter v6</small></td><td>$496.15</td><td class="gap-bad">$0.16 estimated cost</td><td><span class="grade-pill">A</span></td><td>Small reversal within a tight execution range.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sample-grid sample-bottom">
+        <article class="sample-card">
+          <span class="section-kicker">Method</span>
+          <h2>How the finding is produced</h2>
+          <p>FillScope reconstructs signer-owned balance changes from Solana, identifies the swap route, and compares the implied fill value with the nearest available historical USD observations. The human review then separates execution evidence from behavioral patterns and flags where a larger sample is required.</p>
+        </article>
+        <aside class="sample-cta">
+          <span>Founding-client review</span>
+          <strong>$149</strong>
+          <p>Recent-wallet analysis, written findings, priority actions, and a private 20-minute walkthrough. Delivered within 24 hours after payment and receipt of a valid public wallet address.</p>
+          <a class="offer-button" href="mailto:hello@agilebrite.com?subject=Reserve%20my%20%24149%20FillScope%20wallet%20review&amp;body=Hi%20Kisha%2C%0A%0AI%27d%20like%20to%20reserve%20a%20%24149%20FillScope%20wallet%20execution%20review.%0A%0APublic%20Solana%20wallet%20address%3A%0AWhat%20I%20want%20to%20understand%3A%0APreferred%20delivery%20email%3A%0A%0APlease%20confirm%20scope%20and%20send%20the%20invoice.%0A">Reserve my review <span aria-hidden="true">↗</span></a>
+        </aside>
+      </section>
+
+      <p class="sample-disclaimer">Illustrative analytical report only. Historical market observations are estimates, and findings are not financial, tax, or investment advice.</p>
+    </main>
+
+    <footer><span>FillScope · Solana execution intelligence</span><a href="/">Return to the live analyzer</a></footer>
+  </body>
+</html>
