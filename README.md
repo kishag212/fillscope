@@ -6,6 +6,18 @@ Built from December 3, 2026 for the **Long Tail: Trading & Financial Markets wit
 
 - Live app: <https://fillscope-six.vercel.app>
 - Public source: <https://github.com/kishag212/fillscope>
+- 2:44 demo: <https://youtu.be/NcX316kBN1I>
+- Build post: <https://x.com/kishag212/status/2129100827541586089>
+
+Submitted to the [Long Tail: Trading & Financial Markets with Coingecko Data](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data) track on December 7, 2026.
+
+## Judge path
+
+1. Open the live app.
+2. Click **Load verified sample** to inspect a reconstructed USDC → USDT fill.
+3. Switch to **Wallet report** and click **Load sample wallet**.
+4. Review the cumulative gap, price coverage, fees, grade, and per-fill Solscan evidence.
+5. Paste another finalized Solana signature or wallet address to test the live pipeline.
 
 ## Product proof
 
