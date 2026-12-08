@@ -142,6 +142,22 @@ async function analyze(value) {
   }
 }
 
+async function loadSample() {
+  hideReports();
+  submit.disabled = true;
+  setStatus("Loading preserved, verified on-chain evidence…");
+  try {
+    const response = await fetch(mode === "wallet" ? "/sample-wallet.json" : "/sample-swap.json");
+    const data = await response.json();
+    if (!response.ok) throw new Error("The verified sample could not be loaded.");
+    if (mode === "wallet") renderWallet(data); else renderSwap(data);
+  } catch (error) {
+    setStatus(error.message, "error");
+  } finally {
+    submit.disabled = false;
+  }
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   analyze(input.value.trim());
@@ -150,5 +166,5 @@ form.addEventListener("submit", (event) => {
 document.querySelectorAll(".mode-button").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
 el("sample-button").addEventListener("click", () => {
   input.value = mode === "wallet" ? SAMPLE_WALLET : SAMPLE_SWAP;
-  analyze(input.value);
+  loadSample();
 });
