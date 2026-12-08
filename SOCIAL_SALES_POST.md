@@ -41,7 +41,7 @@ DM “REVIEW” with a question, or purchase directly.
 
 ## Suggested media
 
-Use a cropped image of the sample report hero and executive finding. The current verified source is `/tmp/fillscope-sample.png`; regenerate from the live page before publishing if the page changes.
+Use `public/fillscope-social-offer.png`, a 1122 × 1402 portrait sales graphic derived from the verified sample report. It contains the exact $149 founding offer and read-only safety language, with no testimonial or earnings claim.
 
 ## Publishing checkpoint
 
