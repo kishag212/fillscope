@@ -1,6 +1,6 @@
 # FillScope outreach batch 01
 
-Prepared December 7, 2026. No message in this batch has been sent. Each recipient has an individualized Gmail draft saved for action-time review and approval.
+Prepared December 7, 2026. The approved Gmail attempts failed because the sending account had reached its mail limit; Gmail returned a delivery failure for all five recipients. No recipient was contacted. Recovery drafts are saved in Outlook under Kisha@agilebrite.com with the live Stripe checkout and require action-time approval before sending.
 
 ## Revenue focus
 
@@ -38,9 +38,10 @@ Close one $149 founding wallet review through a qualified introduction or a smal
 - Live analyzer: https://fillscope-six.vercel.app
 - Sample deliverable: https://fillscope-six.vercel.app/sample-report.html
 - Price: $149 paid before work begins
+- Checkout: https://buy.stripe.com/3cIaEX3XX03y9fUbls83C05
 - Delivery: within 24 hours after payment and receipt of a valid public Solana wallet address
 - Safety: read-only; never request a seed phrase, private key, wallet connection, or transaction signature
 
-## Approval checkpoint
+## Recovery approval checkpoint
 
-Before sending, confirm the five recipients and the two $30 referral offers. Sending should occur only after explicit approval for this exact batch.
+Before sending the Outlook recovery drafts, reconfirm the five recipients and the two $30 referral offers. Sending should occur only after explicit approval for this exact batch.

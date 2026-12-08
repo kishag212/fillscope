@@ -17,6 +17,8 @@ It is read-only. I will never request a seed phrase, private key, wallet connect
 
 See the sample review: https://fillscope-six.vercel.app/sample-report.html
 
+Purchase a founding review: https://buy.stripe.com/3cIaEX3XX03y9fUbls83C05
+
 If you actively trade on Solana, message me “REVIEW” and tell me what you want to understand about your execution.
 
 Analytical information only—not financial, tax, or investment advice.
@@ -31,7 +33,9 @@ I’m opening 3 human-reviewed wallet audits at $149. Read-only. No connection o
 
 Sample: https://fillscope-six.vercel.app/sample-report.html
 
-DM “REVIEW” for scope.
+Purchase: https://buy.stripe.com/3cIaEX3XX03y9fUbls83C05
+
+DM “REVIEW” with a question, or purchase directly.
 
 #Solana #BuildInPublic
 
