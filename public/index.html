@@ -15,7 +15,7 @@
       <a class="brand" href="/" aria-label="FillScope home"><span class="brand-mark">F</span> FillScope</a>
       <div class="topbar-actions">
         <div class="network"><i></i> Solana mainnet</div>
-        <a class="topbar-cta" href="https://buy.stripe.com/3cIaEX3XX03y9fUbls83C05">Buy $149 review</a>
+        <a class="topbar-cta" href="#judge-dossier">Judge quickstart</a>
       </div>
     </header>
 
@@ -24,6 +24,12 @@
         <div class="eyebrow"><span>Execution intelligence</span><b>Powered by Coingecko API</b></div>
         <h1>Execution confirmed.<br /><em>Was the price fair?</em></h1>
         <p id="hero-copy">Paste a Solana transaction signature. FillScope reconstructs what left your wallet, what arrived, and the hidden execution gap against the market at that moment.</p>
+        <div class="proof-row" aria-label="Product proof">
+          <span>Live Solana RPC</span>
+          <span>Historical CoinGecko benchmark</span>
+          <span>Read-only analysis</span>
+          <span>Every claim traceable</span>
+        </div>
         <form id="analyze-form" class="search-card">
           <div class="mode-toggle" role="tablist" aria-label="Audit mode">
             <button class="mode-button active" type="button" role="tab" aria-selected="true" data-mode="swap">Single swap</button>
@@ -39,6 +45,26 @@
             <span>Read-only · no wallet connection · no transaction signing</span>
           </div>
         </form>
+      </section>
+
+      <section id="judge-dossier" class="judge-dossier" aria-labelledby="judge-title">
+        <div class="judge-intro">
+          <div>
+            <span class="section-kicker">90-second judge path</span>
+            <h2 id="judge-title">One verified swap. Every calculation exposed.</h2>
+          </div>
+          <p>FillScope is an execution-intelligence agent: it reconstructs a swap from Solana, finds the nearest historical CoinGecko observation, and explains the resulting benchmark gap without asking for wallet access.</p>
+        </div>
+        <div class="judge-grid">
+          <article><b>01</b><h3>Run the proof</h3><p>Choose <strong>Load verified sample</strong>, then select <strong>Audit fill</strong> to generate a real, reproducible execution report.</p><a href="#analyze-form">Open the analyzer ↓</a></article>
+          <article><b>02</b><h3>Inspect the evidence</h3><p>Review signer-owned balance changes, route, fee, UTC timestamp, nearest market observation, grade, and cost estimate.</p><a href="https://solscan.io/tx/bciv6kPHkXFqBWGnWoHvQ4Tcv6gFZXajipE8x7Aty5VSCz4U7F3jK2yaFZvFUDDRWxf2i38r2WRoM8oGHqwUJaK" target="_blank" rel="noreferrer">View source transaction ↗</a></article>
+          <article><b>03</b><h3>Verify the build</h3><p>The implementation, methodology, automated tests, and short walkthrough are public for technical review.</p><div class="judge-links"><a href="https://github.com/kishag212/fillscope" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://youtu.be/NcX316kBN1I" target="_blank" rel="noreferrer">2:44 demo ↗</a></div></article>
+        </div>
+        <div class="method-strip">
+          <span><b>Observe</b> Solana <code>getTransaction(jsonParsed)</code></span>
+          <span><b>Benchmark</b> CoinGecko <code>market_chart/range</code></span>
+          <span><b>Explain</b> nearest UTC price + value-gap grade</span>
+        </div>
       </section>
 
       <section id="wallet-report" class="report wallet-report" hidden>
