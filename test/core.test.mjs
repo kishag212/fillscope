@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { MINTS, pickTrade, reconstructDeltas, scoreExecution } from "../lib/core.mjs";
 import { summarize } from "../api/wallet.mjs";
+import { buildEvidenceReport, createSignedPackage, verifySignedPackage } from "../public/report.js";
 
 const OWNER = "a1Xnxu7n1Rmeph9KP4Q1Cx7o8EPUN16fwPZHQ8ncVLa";
 const row = (accountIndex, mint, owner, amount) => ({ accountIndex, mint, owner, uiTokenAmount: { uiAmountString: String(amount) } });
@@ -81,4 +82,33 @@ test("aggregates wallet execution without counting unpriced swaps", () => {
   assert.equal(result.pricedCount, 1);
   assert.equal(result.score.grade, "B");
   assert.equal(result.score.costUsd, 1);
+});
+
+test("builds a versioned evidence report", () => {
+  const report = buildEvidenceReport("swap", { signature: "abc", score: { grade: "A" } }, "2026-12-15T12:00:00.000Z");
+  assert.equal(report.schema, "fillscope.execution-report.v1");
+  assert.equal(report.subject, "abc");
+  assert.equal(report.generatedAt, "2026-12-15T12:00:00.000Z");
+});
+
+test("signs, verifies, and detects changes to an evidence report", async () => {
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  };
+  const signed = await createSignedPackage(
+    "swap",
+    { signature: "abc", score: { grade: "A", costUsd: 0.25 } },
+    { storage, generatedAt: "2026-12-15T12:00:00.000Z" },
+  );
+  const verified = await verifySignedPackage(signed);
+  assert.equal(verified.valid, true);
+  assert.equal(verified.fingerprint, signed.integrity.signerFingerprint);
+
+  signed.report.analysis.score.grade = "D";
+  const tampered = await verifySignedPackage(signed);
+  assert.equal(tampered.valid, false);
+  assert.match(tampered.reason, /digest/);
 });

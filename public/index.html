@@ -15,6 +15,7 @@
       <a class="brand" href="/" aria-label="FillScope home"><span class="brand-mark">F</span> FillScope</a>
       <div class="topbar-actions">
         <div class="network"><i></i> Solana mainnet</div>
+        <a class="topbar-verify" href="/verify.html">Verify report</a>
         <a class="topbar-cta" href="#judge-dossier">Judge quickstart</a>
       </div>
     </header>
@@ -118,6 +119,11 @@
           <summary>How the wallet report is calculated <span>+</span></summary>
           <p id="wallet-method-copy"></p>
         </details>
+        <div class="report-export">
+          <div><strong>Share this wallet evidence</strong><span id="wallet-fingerprint">A device signature makes changes detectable after export.</span></div>
+          <a href="/verify.html">Verify a report</a>
+          <button type="button" data-report-export="wallet">Export signed JSON</button>
+        </div>
       </section>
 
       <section id="status" class="status" hidden aria-live="polite"></section>
@@ -180,6 +186,11 @@
           <summary>How this audit is calculated <span>+</span></summary>
           <p id="method-copy"></p>
         </details>
+        <div class="report-export">
+          <div><strong>Share this execution evidence</strong><span id="swap-fingerprint">A device signature makes changes detectable after export.</span></div>
+          <a href="/verify.html">Verify a report</a>
+          <button type="button" data-report-export="swap">Export signed JSON</button>
+        </div>
       </section>
 
       <section class="how-it-works">

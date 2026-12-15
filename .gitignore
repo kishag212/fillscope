@@ -2,3 +2,12 @@
 .vercel
 node_modules
 .DS_Store
+
+# Local demo tooling and generated media. Keep render scripts, transcripts,
+# and selected source frames reviewable without committing reproducible output.
+demo/.voice-venv/
+demo/build/
+demo/final-build/
+demo/preview/
+demo/final-preview/
+demo/*.mp4

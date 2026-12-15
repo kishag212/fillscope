@@ -1,3 +1,5 @@
+import { createSignedPackage } from "./report.js";
+
 const SAMPLE_SWAP = "bciv6kPHkXFqBWGnWoHvQ4Tcv6gFZXajipE8x7Aty5VSCz4U7F3jK2yaFZvFUDDRWxf2i38r2WRoM8oGHqwUJaK";
 const SAMPLE_WALLET = "a1Xnxu7n1Rmeph9KP4Q1Cx7o8EPUN16fwPZHQ8ncVLa";
 const form = document.querySelector("#analyze-form");
@@ -7,6 +9,8 @@ const walletReport = document.querySelector("#wallet-report");
 const status = document.querySelector("#status");
 const submit = form.querySelector("button[type=submit]");
 let mode = "swap";
+let latestSwap = null;
+let latestWallet = null;
 
 const fmt = (value, digits = 4) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value);
 const usd = (value) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: Math.abs(value) < 1 ? 4 : 2 }).format(value);
@@ -48,6 +52,7 @@ function setMode(nextMode) {
 }
 
 function renderSwap(data) {
+  latestSwap = data;
   const inputUsd = Math.abs(data.input.amount) * (data.input.price || 0);
   const outputUsd = Math.abs(data.output.amount) * (data.output.price || 0);
   const observation = data.input.observedAt || data.output.observedAt;
@@ -84,6 +89,7 @@ function renderSwap(data) {
 }
 
 function renderWallet(data) {
+  latestWallet = data;
   const score = data.score;
   const cost = score.costUsd;
   el("wallet-meta").innerHTML = `<a href="https://solscan.io/account/${data.wallet}" target="_blank" rel="noreferrer">${short(data.wallet)} ↗</a><span>${data.periodStart ? `${utc(data.periodStart, true)}–${utc(data.periodEnd, true)} UTC` : "No dated swaps"}</span>`;
@@ -167,4 +173,39 @@ document.querySelectorAll(".mode-button").forEach((button) => button.addEventLis
 el("sample-button").addEventListener("click", () => {
   input.value = mode === "wallet" ? SAMPLE_WALLET : SAMPLE_SWAP;
   loadSample();
+});
+
+function safeFilename(value) {
+  return value.replace(/[^a-z0-9_-]/gi, "-").slice(0, 32);
+}
+
+async function exportReport(kind, button) {
+  const analysis = kind === "wallet" ? latestWallet : latestSwap;
+  if (!analysis) return;
+  const original = button.textContent;
+  button.disabled = true;
+  button.textContent = "Signing report…";
+  try {
+    const signed = await createSignedPackage(kind, analysis);
+    const body = `${JSON.stringify(signed, null, 2)}\n`;
+    const url = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `fillscope-${kind}-${safeFilename(signed.report.subject)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    const fingerprint = document.querySelector(`#${kind}-fingerprint`);
+    fingerprint.textContent = `Signer fingerprint ${signed.integrity.signerFingerprint}`;
+    button.textContent = "Signed report exported";
+    window.setTimeout(() => { button.textContent = original; }, 2400);
+  } catch (error) {
+    button.textContent = error instanceof Error ? error.message : "Export failed";
+    window.setTimeout(() => { button.textContent = original; }, 3000);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.querySelectorAll("[data-report-export]").forEach((button) => {
+  button.addEventListener("click", () => void exportReport(button.dataset.reportExport, button));
 });

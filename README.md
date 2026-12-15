@@ -83,3 +83,9 @@ The benchmark gap can include pool fees, routing, price impact, and data-granula
 - Expand wallet history with pagination and date-range controls.
 - Separate protocol fees, priority fees, price impact, and benchmark timing.
 - Export a signed, shareable execution report for treasury review.
+
+## Signed report exports
+
+Every completed swap or wallet analysis can be exported as a device-signed JSON evidence package. The package includes the full analysis, a SHA-256 digest, an ECDSA P-256 signature, the public verification key, and a stable signer fingerprint. Recipients can upload it at `/verify.html`; verification runs locally and detects any change to the report.
+
+The signature identifies the exporting browser key. It is deliberately not described as a wallet signature, user identity check, or FillScope attestation.
