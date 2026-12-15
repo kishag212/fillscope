@@ -209,3 +209,10 @@ async function exportReport(kind, button) {
 document.querySelectorAll("[data-report-export]").forEach((button) => {
   button.addEventListener("click", () => void exportReport(button.dataset.reportExport, button));
 });
+
+const sampleMode = new URLSearchParams(window.location.search).get("sample");
+if (sampleMode === "swap" || sampleMode === "wallet") {
+  setMode(sampleMode);
+  input.value = sampleMode === "wallet" ? SAMPLE_WALLET : SAMPLE_SWAP;
+  void loadSample();
+}

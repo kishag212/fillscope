@@ -5,6 +5,7 @@ FillScope audits the execution quality of completed Solana swaps. Paste one tran
 Built from December 3, 2026 for the **Long Tail: Trading & Financial Markets with Coingecko Data** track.
 
 - Live app: <https://fillscope-six.vercel.app>
+- Interactive signed-report proof: <https://fillscope-six.vercel.app/?sample=swap>
 - Public source: <https://github.com/kishag212/fillscope>
 - 2:44 demo: <https://youtu.be/NcX316kBN1I>
 - Build post: <https://x.com/kishag212/status/2129100827541586089>
@@ -28,6 +29,10 @@ Submitted to the [Long Tail: Trading & Financial Markets with Coingecko Data](ht
 ### Wallet execution report
 
 ![FillScope wallet execution report](screenshots/wallet-report.jpg)
+
+### Signed evidence export
+
+![FillScope signed execution-report export](screenshots/signed-report-proof.png)
 
 ## Why it exists
 
